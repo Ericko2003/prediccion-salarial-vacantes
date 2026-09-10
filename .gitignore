@@ -1,0 +1,19 @@
+﻿# Datos (no se versionan, pueden pesar mucho)
+data/raw/*
+data/interim/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+
+# Modelos entrenados
+models/*.pkl
+!models/.gitkeep
+
+# Entornos y cachÃ©s de Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+venv/
+.env
+
+# Sistema
+.DS_Store
