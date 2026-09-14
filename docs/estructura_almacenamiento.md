@@ -32,7 +32,7 @@ data/raw/
 ├── linkedin/
 ├── talent/
 ├── jobrapido/
-└── complementarias/        # INEGI, O*NET, ESCO (para enriquecimiento)
+└── complementarias/        
 ```
 
 ## 3. Convención de nombres de archivo
