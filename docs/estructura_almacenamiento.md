@@ -1,8 +1,5 @@
 # Estructura de Almacenamiento de Datos
 
-Proyecto: Predicción y Análisis de la Variación Salarial en Vacantes Laborales Mediante ML
-Actividad: Scrum 8 — Definir la estructura de almacenamiento
-
 ## 1. Organización por etapa
 
 Los datos se almacenan en tres niveles, siguiendo el flujo del pipeline (`data/raw` →
@@ -46,32 +43,7 @@ La fecha es la fecha de extracción, no se sobrescribe el archivo del día anter
 Esto permite llevar un historial de cuándo se recolectó cada lote y detectar si una
 fuente dejó de responder en alguna fecha.
 
-## 4. Diccionario de datos (esquema esperado en `data/processed/`)
-
-| Columna | Tipo | Descripción |
-|---|---|---|
-| `id_vacante` | texto | Identificador único de la vacante (hash de fuente + título + fecha) |
-| `fuente` | texto | Plataforma de origen (occ, indeed, etc.) |
-| `fecha_publicacion` | fecha | Fecha en que se publicó la vacante |
-| `fecha_extraccion` | fecha | Fecha en que se recolectó el dato |
-| `titulo_puesto` | texto | Título de la vacante tal como se publicó |
-| `empresa` | texto | Nombre de la empresa (si se publica) |
-| `industria` | categórica | Sector económico |
-| `ubicacion_estado` | categórica | Estado de la República |
-| `ubicacion_ciudad` | texto | Ciudad o municipio |
-| `modalidad` | categórica | Presencial / Remoto / Híbrido |
-| `tipo_empleo` | categórica | Tiempo completo / Medio tiempo / Por proyecto |
-| `nivel_puesto` | categórica | Junior / Intermedio / Senior / Directivo |
-| `nivel_educativo_requerido` | categórica | Nivel mínimo de estudios solicitado |
-| `experiencia_requerida_anios` | numérica | Años de experiencia solicitados |
-| `salario_min` | numérica | Límite inferior del rango salarial publicado |
-| `salario_max` | numérica | Límite superior del rango salarial publicado |
-| `salario_promedio` | numérica | Promedio de min y max (variable objetivo) |
-| `moneda` | categórica | MXN, USD, etc. |
-| `periodicidad_salario` | categórica | Mensual / Anual |
-| `tiene_salario_publicado` | booleana | True/False — usado para filtrar el set de entrenamiento |
-
-## 5. Versionado
+## 4. Versionado
 
 - Los archivos en `data/raw/` nunca se modifican ni se sobrescriben una vez guardados.
 - `data/processed/` sí se regenera cada vez que corre el pipeline completo, pero el
@@ -81,10 +53,10 @@ fuente dejó de responder en alguna fecha.
   excluidos del repositorio Git (ver `.gitignore`); solo se versiona el código que
   los genera, no los datos en sí.
 
-## 6. Formato elegido y justificación
+## 5. Formato elegido y justificación
 
 Se usa **CSV** como formato principal por su compatibilidad universal con pandas,
 Excel y las herramientas del equipo, dado que el volumen de datos esperado
 (vacantes activas en México) no justifica aún el uso de formatos columnares como
 Parquet. Si el dataset consolidado supera los ~500 MB, se evaluará migrar
-`data/processed/` a Parquet para mejorar tiempos de lectura.
+`data/processed/` a Parquet para mejorar tiempos de lectura. 
