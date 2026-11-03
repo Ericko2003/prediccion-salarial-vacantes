@@ -1,20 +1,3 @@
-"""
-modelos_predictivos.py
-
-Proyecto: Prediccion y Analisis de la Variacion Salarial en Vacantes Laborales (ML)
-Cubre la actividad de Jira:
-  30 - Seleccionar los modelos predictivos
-
-Entrada:  data/processed/train.csv, data/processed/test.csv (salida de preparar_dataset.py)
-Salida:   reports/log_modelos.md (justificacion + primera corrida de referencia)
-
-Nota: esta NO es la version final de modelado/evaluacion (eso son Scrums posteriores,
-tipicamente con ajuste de hiperparametros, validacion cruzada, etc.). Aqui solo se
-justifica la eleccion de los dos modelos (ya definidos desde el anteproyecto) y se
-corre una primera version "de referencia" (baseline) para tener un numero real con
-el que comparar cuando se afine el modelo.
-"""
-
 import pandas as pd
 from pathlib import Path
 from sklearn.ensemble import RandomForestRegressor

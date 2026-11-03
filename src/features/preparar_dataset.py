@@ -1,26 +1,3 @@
-"""
-preparar_dataset.py
-
-Proyecto: Prediccion y Analisis de la Variacion Salarial en Vacantes Laborales (ML)
-Cubre las actividades de Jira:
-  20 - Seleccionar variables relevantes
-  21 - Estandarizar las variables
-  22 - Transformar variables categoricas
-  23 - Procesar la informacion salarial
-  24 - Preparar las caracteristicas del dataset
-  25 - Dividir los datos para entrenamiento
-
-Entrada:  data/processed/dataset_limpio_adzuna.csv  (177 registros, salida de limpieza_dataset.py)
-Salida:   data/processed/train.csv
-          data/processed/test.csv
-          reports/log_preparacion.md (evidencia de cada paso, con conteos y justificaciones)
-
-Criterio general: no se usan como variables predictoras columnas que, en los datos
-reales, resultaron sin informacion (100% vacias o 100% "No especificado"), aunque
-esten definidas en campos_requeridos.md. Usar una columna constante no aporta nada
-al modelo y se documenta como limitacion de la fuente (Adzuna), no se oculta.
-"""
-
 import pandas as pd
 import numpy as np
 from pathlib import Path
@@ -128,7 +105,7 @@ registrar(
 df_mod = df[df["tiene_salario_publicado"]].copy()
 n_con_salario = len(df_mod)
 
-df_mod["log_salario"] = np.log1p(df_mod["salario_promedio"])
+df_mod["log_salario"] = np.log1p(df_mod["salario_promedio"])##-
 
 registrar(
     "Scrum 23 - Procesar la informacion salarial",

@@ -1,25 +1,3 @@
-"""
-limpieza_dataset.py
-
-Proyecto: Prediccion y Analisis de la Variacion Salarial en Vacantes Laborales (ML)
-Cubre las actividades de Jira:
-  14 - Detectar registros duplicados
-  15 - Eliminar registros duplicados
-  16 - Identificar valores faltantes
-  17 - Tratar los valores faltantes
-  18 - Corregir inconsistencias
-  19 - Validar el dataset limpio
-
-Entrada:  data/raw/adzuna/vacantes_guerrero_adzuna.xlsx  (187 registros, Acapulco + Chilpancingo)
-Salida:   data/processed/dataset_limpio_adzuna.csv
-          data/processed/dataset_limpio_adzuna.xlsx (con hoja de Notas)
-          reports/log_limpieza.md (evidencia de cada paso, con conteos antes/despues)
-
-Criterio general: nunca se inventan valores. Donde un campo no viene en la fuente,
-se documenta como limitacion y se deja marcado ("No especificado" / NaN), en vez
-de rellenarlo con un supuesto.
-"""
-
 import pandas as pd
 from pathlib import Path
 from datetime import date
@@ -240,7 +218,7 @@ checks.append(
 )
 checks.append(("Sin salarios negativos o cero", (df["salario_promedio"].dropna() > 0).all()))
 checks.append(
-    (
+    ( 
         "tiene_salario_publicado coincide con salario_promedio no nulo",
         (df["tiene_salario_publicado"] == df["salario_promedio"].notna()).all(),
     )

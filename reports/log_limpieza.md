@@ -1,6 +1,6 @@
 # Evidencia de limpieza del dataset (Scrums 14-19)
 
-Fecha de ejecucion: 2026-10-16
+Fecha de ejecucion: 2026-11-03
 
 ## 0. Carga del dataset
 
