@@ -1,0 +1,83 @@
+﻿ambito,dimension,grupo,n_muestra,poblacion,p25_anual,mediana_anual,p75_anual,mediana_por_hora,c_ocu11c
+Nacional,Total,Total,69883,21658822,98040.0,129000.0,167700.0,51.11111,
+Nacional,Ocupacion,Profesionales y tecnicos,7740,2263046,134160.0,180600.0,252000.0,81.39535,1.0
+Nacional,Ocupacion,Trabajadores de la educacion,1413,393445,120000.0,168000.0,230400.0,83.05648,2.0
+Nacional,Ocupacion,Funcionarios y directivos,1101,323132,180000.0,240000.0,360000.0,103.35917,3.0
+Nacional,Ocupacion,Oficinistas,8298,2402409,113520.0,144000.0,180600.0,58.13953,4.0
+Nacional,Ocupacion,"Trabajadores industriales, artesanos y ayudantes",22077,6790967,103200.0,129000.0,154800.0,52.08333,5.0
+Nacional,Ocupacion,Comerciantes,8657,2687988,82560.0,108000.0,139320.0,41.66667,6.0
+Nacional,Ocupacion,Operadores de transporte,4532,1442003,113520.0,144480.0,180600.0,52.08333,7.0
+Nacional,Ocupacion,Trabajadores en servicios personales,11300,3444521,90300.0,108000.0,132000.0,43.60465,8.0
+Nacional,Ocupacion,Trabajadores en proteccion y vigilancia,906,268900,132000.0,168000.0,228000.0,52.60244,9.0
+Nacional,Ocupacion,Trabajadores agropecuarios,3822,1631101,77400.0,92880.0,118680.0,38.88889,10.0
+Nacional,Formalidad,Informal,26501,9146088,77400.0,103200.0,129000.0,41.66667,
+Nacional,Formalidad,Formal,43382,12512734,115200.0,144000.0,192000.0,59.09091,
+Nacional,Edad,15 a 24,12130,3817922,86400.0,103200.0,134160.0,43.60465,
+Nacional,Edad,25 a 44,36097,11157771,103200.0,129000.0,180000.0,53.33333,
+Nacional,Edad,45 a 64,20181,6223454,103200.0,129000.0,170280.0,52.08333,
+Nacional,Edad,65 y mas,1445,453304,77400.0,103200.0,144000.0,44.0,
+Nacional,Escolaridad,Hasta primaria (0-6),9781,3421462,82560.0,103200.0,130332.0,42.2833,
+Nacional,Escolaridad,Secundaria (7-9),20813,6574252,92880.0,118680.0,154800.0,47.26615,
+Nacional,Escolaridad,Media superior (10-12),20846,6455478,103200.0,123840.0,154800.0,50.0,
+Nacional,Escolaridad,Superior (13+),18255,5161795,120000.0,168000.0,240000.0,72.91667,
+Guerrero,Total,Total,1445,390673,77400.0,108000.0,129000.0,40.69767,
+Guerrero,Ocupacion,Profesionales y tecnicos,96,17540,120000.0,180000.0,230400.0,87.2093,1.0
+Guerrero,Ocupacion,Trabajadores de la educacion,21,6456,120000.0,144000.0,204000.0,69.76744,2.0
+Guerrero,Ocupacion,Funcionarios y directivos,9,3412,96000.0,108000.0,300000.0,52.32558,3.0
+Guerrero,Ocupacion,Oficinistas,162,36716,97524.0,120000.0,156000.0,52.08333,4.0
+Guerrero,Ocupacion,"Trabajadores industriales, artesanos y ayudantes",413,118260,77400.0,108360.0,129000.0,41.17647,5.0
+Guerrero,Ocupacion,Comerciantes,215,61760,72240.0,103200.0,126420.0,34.72222,6.0
+Guerrero,Ocupacion,Operadores de transporte,104,28671,92880.0,120000.0,154800.0,40.0,7.0
+Guerrero,Ocupacion,Trabajadores en servicios personales,336,82101,77400.0,96000.0,120000.0,37.7907,8.0
+Guerrero,Ocupacion,Trabajadores en proteccion y vigilancia,23,5041,96000.0,120000.0,168000.0,34.23773,9.0
+Guerrero,Ocupacion,Trabajadores agropecuarios,66,30716,77400.0,92880.0,108360.0,37.5,10.0
+Guerrero,Formalidad,Informal,888,271019,77400.0,103200.0,123840.0,37.5,
+Guerrero,Formalidad,Formal,557,119654,98040.0,120000.0,156000.0,49.83389,
+Guerrero,Edad,15 a 24,271,72171,77400.0,96000.0,123840.0,38.75969,
+Guerrero,Edad,25 a 44,719,206303,86688.0,108360.0,144000.0,41.66667,
+Guerrero,Edad,45 a 64,407,99767,77400.0,108360.0,134400.0,40.69767,
+Guerrero,Edad,65 y mas,47,12043,82560.0,96000.0,148800.0,43.75,
+Guerrero,Escolaridad,Hasta primaria (0-6),274,93779,77400.0,103200.0,129000.0,37.5,
+Guerrero,Escolaridad,Secundaria (7-9),359,94725,77400.0,103200.0,126420.0,38.88889,
+Guerrero,Escolaridad,Media superior (10-12),488,131748,81600.0,103200.0,129000.0,40.69767,
+Guerrero,Escolaridad,Superior (13+),321,70157,97524.0,120000.0,180600.0,58.13953,
+Acapulco,Total,Total,857,101057,92880.0,114000.0,154800.0,44.0,
+Acapulco,Ocupacion,Profesionales y tecnicos,74,8610,114984.0,168000.0,204000.0,69.76744,1.0
+Acapulco,Ocupacion,Trabajadores de la educacion,13,1638,114000.0,144000.0,192000.0,79.73422,2.0
+Acapulco,Ocupacion,Funcionarios y directivos,5,571,192000.0,240000.0,240000.0,116.27907,3.0
+Acapulco,Ocupacion,Oficinistas,115,13634,100620.0,117600.0,159960.0,47.48062,4.0
+Acapulco,Ocupacion,"Trabajadores industriales, artesanos y ayudantes",215,24812,92880.0,123840.0,154800.0,48.0,5.0
+Acapulco,Ocupacion,Comerciantes,124,14952,92880.0,110400.0,129000.0,38.75969,6.0
+Acapulco,Ocupacion,Operadores de transporte,60,7402,92880.0,108360.0,154800.0,37.5,7.0
+Acapulco,Ocupacion,Trabajadores en servicios personales,234,27289,82560.0,103200.0,126420.0,39.62102,8.0
+Acapulco,Ocupacion,Trabajadores en proteccion y vigilancia,17,2149,114000.0,139200.0,156000.0,43.60465,9.0
+Acapulco,Formalidad,Informal,439,51618,77400.0,103200.0,144480.0,39.47368,
+Acapulco,Formalidad,Formal,418,49439,108000.0,120000.0,165120.0,48.3871,
+Acapulco,Edad,15 a 24,152,18299,77400.0,103200.0,129000.0,39.47368,
+Acapulco,Edad,25 a 44,406,47694,96000.0,117600.0,154800.0,45.45455,
+Acapulco,Edad,45 a 64,270,31695,92880.0,120000.0,154800.0,46.02713,
+Acapulco,Edad,65 y mas,29,3369,92880.0,108360.0,154800.0,44.29679,
+Acapulco,Escolaridad,Hasta primaria (0-6),114,13658,86400.0,103200.0,139320.0,39.86711,
+Acapulco,Escolaridad,Secundaria (7-9),205,23916,84000.0,112800.0,144480.0,40.67797,
+Acapulco,Escolaridad,Media superior (10-12),298,35543,96000.0,114000.0,139200.0,42.63566,
+Acapulco,Escolaridad,Superior (13+),237,27676,100284.0,129000.0,180600.0,51.67959,
+Chilpancingo (municipio),Total,Total,85,53100,81600.0,108360.0,144000.0,39.13043,
+Chilpancingo (municipio),Ocupacion,Profesionales y tecnicos,6,2515,120000.0,180000.0,180000.0,87.2093,1.0
+Chilpancingo (municipio),Ocupacion,Trabajadores de la educacion,5,3609,120000.0,144000.0,204000.0,69.76744,2.0
+Chilpancingo (municipio),Ocupacion,Funcionarios y directivos,1,952,300000.0,300000.0,300000.0,145.34884,3.0
+Chilpancingo (municipio),Ocupacion,Oficinistas,13,7481,129000.0,156000.0,180600.0,63.63636,4.0
+Chilpancingo (municipio),Ocupacion,"Trabajadores industriales, artesanos y ayudantes",26,15882,77400.0,92880.0,123840.0,34.48276,5.0
+Chilpancingo (municipio),Ocupacion,Comerciantes,13,8142,65016.0,72240.0,114000.0,27.90698,6.0
+Chilpancingo (municipio),Ocupacion,Operadores de transporte,10,6531,96000.0,129000.0,180600.0,47.16981,7.0
+Chilpancingo (municipio),Ocupacion,Trabajadores en servicios personales,10,6522,64500.0,81600.0,84000.0,31.62791,8.0
+Chilpancingo (municipio),Ocupacion,Trabajadores agropecuarios,1,1466,103200.0,103200.0,103200.0,37.03704,10.0
+Chilpancingo (municipio),Formalidad,Informal,57,36025,77400.0,103200.0,129000.0,36.84211,
+Chilpancingo (municipio),Formalidad,Formal,28,17075,108000.0,129000.0,180000.0,58.13953,
+Chilpancingo (municipio),Edad,15 a 24,10,7221,82560.0,92880.0,92880.0,32.14286,
+Chilpancingo (municipio),Edad,25 a 44,48,29329,84000.0,120000.0,154800.0,47.16981,
+Chilpancingo (municipio),Edad,45 a 64,22,15164,77400.0,108360.0,139200.0,38.75969,
+Chilpancingo (municipio),Edad,65 y mas,5,1386,52800.0,52800.0,120000.0,25.5814,
+Chilpancingo (municipio),Escolaridad,Hasta primaria (0-6),13,8420,92880.0,108360.0,129000.0,36.84211,
+Chilpancingo (municipio),Escolaridad,Secundaria (7-9),15,8812,77400.0,129000.0,180600.0,34.72222,
+Chilpancingo (municipio),Escolaridad,Media superior (10-12),28,18774,77400.0,92880.0,103200.0,32.14286,
+Chilpancingo (municipio),Escolaridad,Superior (13+),29,17094,118680.0,144000.0,180600.0,63.63636,

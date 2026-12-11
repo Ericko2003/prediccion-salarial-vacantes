@@ -2,8 +2,33 @@
   "modelo": "XGBoost",
   "hiperparametros": {
     "learning_rate": 0.03,
-    "max_depth": 2,
+    "max_depth": 3,
     "n_estimators": 100,
     "reg_lambda": 5
+  },
+  "metricas": {
+    "Random Forest": {
+      "params": {
+        "max_depth": 5,
+        "min_samples_leaf": 1,
+        "n_estimators": 200
+      },
+      "cv_mae": 47823.93881626334,
+      "cv_mae_std": 4195.711223979282,
+      "test_mae": 67577.61370404463,
+      "test_r2": 0.42329344691254756
+    },
+    "XGBoost": {
+      "params": {
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "n_estimators": 100,
+        "reg_lambda": 5
+      },
+      "cv_mae": 45434.847829861115,
+      "cv_mae_std": 6222.004402183119,
+      "test_mae": 66810.79415760869,
+      "test_r2": 0.447225821851964
+    }
   }
 }

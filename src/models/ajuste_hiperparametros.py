@@ -3,9 +3,9 @@ ajuste_hiperparametros.py
 
 Proyecto: Prediccion y Analisis de la Variacion Salarial en Vacantes Laborales (ML)
 Cubre las actividades de Jira:
-  40 - Ajustar hiperparametros
-  41 - Reentrenar los modelos
-  42 - Seleccionar el modelo final
+  41 - Ajustar hiperparametros
+  42 - Reentrenar los modelos
+  43 - Seleccionar el modelo final
 
 Metodo: busqueda en rejilla (GridSearchCV) con validacion cruzada de 5 pliegues SOLO sobre
 el conjunto de entrenamiento. El conjunto de prueba no se usa para elegir nada: se usa una
@@ -33,7 +33,7 @@ X_train, y_train, X_test, y_test = cargar_train_test()
 kf = KFold(n_splits=5, shuffle=True, random_state=42)
 
 # ---------------------------------------------------------------------------
-# Scrum 40 - Ajustar hiperparametros (rejillas chicas: pocos datos)
+# Scrum 41 - Ajustar hiperparametros (rejillas chicas: pocos datos)
 # ---------------------------------------------------------------------------
 busquedas = {
     "Random Forest": (
@@ -55,7 +55,7 @@ if TIENE_XGB:
 resultados = {}
 for nombre, (modelo, rejilla) in busquedas.items():
     # refit=True: al terminar, reentrena con TODO el entrenamiento usando la mejor
-    # combinacion (esto es el Scrum 41, reentrenar).
+    # combinacion (esto es el Scrum 42, reentrenar).
     gs = GridSearchCV(modelo, rejilla, cv=kf, scoring="neg_mean_absolute_error", refit=True)
     gs.fit(X_train, y_train)
     i = gs.best_index_
@@ -68,7 +68,7 @@ for nombre, (modelo, rejilla) in busquedas.items():
     }
 
 # ---------------------------------------------------------------------------
-# Scrum 41 - Reentrenar: ya hecho por refit=True. Se evalua UNA vez en prueba.
+# Scrum 42 - Reentrenar: ya hecho por refit=True. Se evalua UNA vez en prueba.
 # ---------------------------------------------------------------------------
 for nombre, r in resultados.items():
     pred = r["modelo"].predict(X_test)
@@ -76,14 +76,22 @@ for nombre, r in resultados.items():
     r["test_r2"] = r2_score(y_test, pred)
 
 # ---------------------------------------------------------------------------
-# Scrum 42 - Seleccionar el modelo final: menor MAE de validacion cruzada
+# Scrum 43 - Seleccionar el modelo final: menor MAE de validacion cruzada
 # (NO se elige mirando el resultado de prueba)
 # ---------------------------------------------------------------------------
 ganador = min(resultados, key=lambda n: resultados[n]["cv_mae"])
 g = resultados[ganador]
 joblib.dump(g["modelo"], MODELS_DIR / "modelo_final.joblib")
 (MODELS_DIR / "modelo_final_info.json").write_text(
-    json.dumps({"modelo": ganador, "hiperparametros": g["params"]}, indent=2, default=str),
+    json.dumps({
+        "modelo": ganador,
+        "hiperparametros": g["params"],
+        "metricas": {
+            n: {"params": r["params"], "cv_mae": r["cv_mae"], "cv_mae_std": r["cv_mae_std"],
+                "test_mae": r["test_mae"], "test_r2": r["test_r2"]}
+            for n, r in resultados.items()
+        },
+    }, indent=2, default=str),
     encoding="utf-8",
 )
 
@@ -99,9 +107,9 @@ if len(resultados) == 2:
            f"${abs(otros['cv_mae'] - g['cv_mae']):,.0f}. Si es menor que la desviacion estandar "
            f"(±${g['cv_mae_std']:,.0f}), la diferencia no es concluyente.\n")
 
-texto = f"""# Evidencia: ajuste de hiperparametros y seleccion del modelo final (Scrums 40-42)
+texto = f"""# Evidencia: ajuste de hiperparametros y seleccion del modelo final (Scrums 41-43)
 
-## Scrum 40 - Ajustar hiperparametros
+## Scrum 41 - Ajustar hiperparametros
 GridSearchCV con validacion cruzada de 5 pliegues sobre {len(X_train)} registros de entrenamiento;
 metrica de seleccion: MAE (menor es mejor).
 
@@ -109,11 +117,11 @@ metrica de seleccion: MAE (menor es mejor).
 |---|---|---|---|---|---|
 {filas}
 {aviso_xgb}
-## Scrum 41 - Reentrenar los modelos
+## Scrum 42 - Reentrenar los modelos
 Cada modelo se reentreno con todo el conjunto de entrenamiento usando su mejor combinacion
 (refit=True) y se evaluo una sola vez en el conjunto de prueba ({len(X_test)} registros).
 
-## Scrum 42 - Seleccionar el modelo final
+## Scrum 43 - Seleccionar el modelo final
 **Modelo final: {ganador}** (menor MAE de validacion cruzada: ${g['cv_mae']:,.0f}). Guardado en `models/modelo_final.joblib`.
 Criterio: se elige por validacion cruzada, no por el resultado de prueba, para no ajustar la eleccion a esos {len(X_test)} registros.
 {dif}

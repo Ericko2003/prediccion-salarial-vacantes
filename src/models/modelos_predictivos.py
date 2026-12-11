@@ -24,20 +24,20 @@ def registrar(titulo, texto):
 
 
 registrar(
-    "Justificacion de los modelos elegidos",
+    "Scrum 32 - Seleccionar los modelos predictivos",
     "El anteproyecto ya definia Random Forest y XGBoost como los modelos a usar, por "
     "ser los estandar para este tipo de problema (regresion sobre variables mixtas "
     "numericas/categoricas, con pocos datos y relaciones no necesariamente lineales "
     "entre las variables y el salario). Aqui se confirma esa decision y se deja la "
     "primera corrida de referencia:\n\n"
     "- **Random Forest**: promedia muchos arboles entrenados con muestras distintas "
-    "(bagging). Es mas estable con pocos datos (nuestro caso: 113 registros con "
-    "salario) porque cada arbol ve una muestra distinta y el promedio reduce el "
+    "(bagging). Es estable con datos tabulares de tamano moderado (nuestro caso: unas 1,900 "
+    "vacantes con salario) porque cada arbol ve una muestra distinta y el promedio reduce el "
     "sobreajuste de un arbol individual.\n"
     "- **XGBoost**: construye los arboles de forma secuencial, cada uno corrigiendo "
     "los errores del anterior (boosting), con regularizacion para controlar el "
     "sobreajuste. Suele dar mejor desempeno que Random Forest cuando hay mas datos, "
-    "pero con un dataset tan chico como el actual (90 registros de entrenamiento) "
+    "pero con un dataset de este tamano "
     "el riesgo de sobreajuste es mayor; por eso se usan hiperparametros conservadores "
     "en esta primera corrida (pocos arboles, profundidad baja).",
 )
@@ -120,7 +120,7 @@ else:
     )
 
 with open(SALIDA_DIR / "log_modelos.md", "w", encoding="utf-8") as f:
-    f.write("# Evidencia de seleccion de modelos predictivos (Scrum 30)\n\n")
+    f.write("# Evidencia de seleccion de modelos predictivos (Scrum 32)\n\n")
     f.write("\n".join(log))
 
 print("\nListo. Log en:", SALIDA_DIR / "log_modelos.md")

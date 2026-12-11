@@ -1,0 +1,10 @@
+﻿requisito,vacantes,pct,mediana_con,mediana_sin,p_mw
+Idioma ingles,102,0.056,356800.0,147600.0,0.0
+Especialidad tecnica,142,0.078,168000.0,150000.0,0.001
+Licencia de manejo,221,0.1214,168600.0,150000.0,0.0004
+Bachillerato / preparatoria,227,0.1247,138000.0,156000.0,0.0
+Computacion / paqueteria office,272,0.1494,147000.0,152436.0,0.4776
+Licenciatura / carrera profesional,273,0.1499,187116.0,145236.0,0.0
+Disponibilidad (viajar/turnos),274,0.1505,138000.0,156000.0,0.0
+Experiencia previa,1044,0.5733,150000.0,156000.0,0.0159
+Ventas / trato con clientes,1240,0.6809,147744.0,159600.0,0.0023

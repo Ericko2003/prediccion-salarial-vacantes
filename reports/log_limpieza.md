@@ -1,73 +1,86 @@
-# Evidencia de limpieza del dataset (Scrums 14-19)
+# Evidencia de consolidacion y limpieza del dataset (Scrums 12-19)
 
-Fecha de ejecucion: 2026-11-03
+Fecha de ejecucion: 2026-12-08
 
-## 0. Carga del dataset
+## Scrum 12 - Consolidar los datos obtenidos
 
-Se cargaron 187 registros desde `vacantes_guerrero_adzuna.csv` (fuente: Adzuna API, Acapulco + Chilpancingo, Guerrero).
+Se unieron 2 extracciones de Adzuna en una sola tabla con las mismas 20 columnas (`campos_requeridos`) mas la columna `lote`, que indica de que extraccion viene cada vacante:
+- Nacional (2026-12-08): 1950 registros
+- Guerrero (mar-sep 2026): 187 registros
+
+Total consolidado: 2137 registros. La extraccion nacional agrega tres columnas que la original no tenia (`salario_es_estimado`, `descripcion`, `tipo_contrato`); en las vacantes de la extraccion original quedan vacias.
+
+## Scrum 13 - Revisar la cantidad de registros
+
+- Estados representados: 32; ciudades: 200; empresas: 819.
+- Vacantes por estado: minimo 50 (Campeche), maximo 387 (Guerrero), mediana 50.
+- Guerrero (estado foco del estudio): 387 registros.
+- Con salario: 2074 (97%).
 
 ## Scrum 14 - Detectar registros duplicados
 
-- Duplicados exactos por `id_vacante`: 0 (ya se habian eliminado en la recoleccion).
-- Duplicados por contenido (mismo `titulo_puesto` + `empresa` + `ubicacion_ciudad`, pero distinto `id_vacante`): 16 registros, agrupados en 6 vacantes.
-- Causa: son las mismas tutorias de SuperProf publicadas varias veces en fechas distintas (republicacion/renovacion del anuncio), no vacantes distintas.
+- Duplicados por `id_vacante` (la misma vacante en las dos extracciones): 2.
+- Duplicados por contenido (mismo titulo + empresa + ciudad con distinto id): 63 registros en 28 grupos. Son republicaciones del mismo anuncio en fechas distintas (por ejemplo, las tutorias de SuperProf en la extraccion de Guerrero).
 
 ## Scrum 15 - Eliminar registros duplicados
 
-- Criterio aplicado: por cada grupo duplicado (mismo titulo+empresa+ciudad) se conserva unicamente la publicacion con `fecha_publicacion` mas reciente; se descartan las republicaciones anteriores del mismo anuncio.
-- Registros eliminados: 10.
-- Total despues de deduplicar: 177 (antes: 187).
+- Criterio: de cada vacante repetida se conserva la extraccion y la publicacion mas recientes (reflejan el salario y estado mas actuales del anuncio).
+- Registros eliminados: 36. Quedan 2101.
+
+## Criterio de seleccion - Vigencia del anuncio
+
+Se conservan solo las vacantes publicadas como maximo 365 dias antes de su extraccion, para que los salarios correspondan al mismo periodo (2026) que la ENOE usada como referencia. Se excluyeron 76 vacantes mas antiguas. Quedan 2025.
 
 ## Scrum 16 - Identificar valores faltantes
 
 **Valores nulos (NaN):**
-- `experiencia_requerida_anios`: 177 de 177 (100%)
-- `salario_min`: 63 de 177 (36%)
-- `salario_max`: 63 de 177 (36%)
-- `salario_promedio`: 63 de 177 (36%)
+- `experiencia_requerida_anios`: 2025 de 2025 (100%)
+- `salario_min`: 63 de 2025 (3%)
+- `salario_max`: 63 de 2025 (3%)
+- `salario_promedio`: 63 de 2025 (3%)
 
-**Valores marcados como 'No especificado' (el campo no vino en la respuesta de Adzuna):**
-- `modalidad`: 177 de 177 (100%)
-- `tipo_empleo`: 53 de 177 (30%)
-- `nivel_puesto`: 177 de 177 (100%)
-- `nivel_educativo_requerido`: 177 de 177 (100%)
+**'No especificado' (la API no entrega el campo):**
+- `modalidad`: 2025 de 2025 (100%)
+- `tipo_empleo`: 963 de 2025 (48%)
+- `nivel_puesto`: 2025 de 2025 (100%)
+- `nivel_educativo_requerido`: 2025 de 2025 (100%)
 
-**Otros:** `industria` tiene 80 registros con el valor `Unknown` (categoria sin clasificar que entrega la propia API de Adzuna, en ingles).
+**Otros:** `industria` = 'Unknown' en 1124 registros (56%).
 
 ## Scrum 17 - Tratar los valores faltantes
 
-Decisiones aplicadas (ninguna basada en inventar datos):
+Decisiones (ninguna inventa datos):
 
-1. `industria` = 'Unknown' -> se renombra a 'No especificado' para unificar el idioma y el criterio de 'falta este dato' en todo el dataset.
-2. `experiencia_requerida_anios` (100% vacio): Adzuna no entrega este campo. No se imputa con un valor inventado; se deja como NaN y se documenta como limitacion de la fuente, pendiente de complementar con otra fuente (ENOE/INEGI) o de derivar por texto del titulo en un sprint posterior.
-3. `modalidad`, `nivel_puesto`, `nivel_educativo_requerido` (100% 'No especificado'): mismo caso, campos que Adzuna no expone en su API; se mantienen marcados, no se inventan.
-4. `tipo_empleo` ('No especificado' en una parte de los casos): es una categoria real del dato (Adzuna no siempre manda `contract_time`), se conserva.
-5. `salario_min`, `salario_max`, `salario_promedio` (NaN cuando no hay salario publicado): no se imputan, para no sesgar la variable objetivo; se excluyen del entrenamiento mediante `tiene_salario_publicado=False` y se conservan solo para el analisis de cobertura.
-
-Columnas que quedan con NaN/'No especificado' de forma intencional (limitacion de la fuente, no error de limpieza): experiencia_requerida_anios, modalidad, nivel_puesto, nivel_educativo_requerido, salario_min, salario_max, salario_promedio.
+1. `industria` = 'Unknown' -> 'No especificado' (unifica idioma y criterio).
+2. `experiencia_requerida_anios`, `modalidad`, `nivel_puesto`, `nivel_educativo_requerido`: Adzuna no los entrega; no se imputan. Se aproximan con variables derivadas del titulo (Scrum 20) y con la ENOE.
+3. `tipo_empleo` = 'No especificado': categoria real (Adzuna no siempre manda `contract_time`), se conserva.
+4. Salario nulo: no se imputa la variable objetivo; esas vacantes se excluyen del entrenamiento mediante `tiene_salario_publicado=False`.
 
 ## Scrum 18 - Corregir inconsistencias
 
-1. **`salario_min` == `salario_max` en el 100% de los registros con salario**: no es un error de limpieza, es como Adzuna reporta sus estimaciones (un solo valor estimado, no un rango real). Se documenta para que no se interprete como un rango salarial genuino al reportar resultados.
-
-2. **Outlier de salario**: el registro `id_vacante` = 5875775890 reportaba `salario_promedio` = [525.0] para un puesto de Tiempo completo, cuando el siguiente valor mas bajo del dataset es 24000 (mas de 45 veces mayor). No se puede saber si es un pago diario/por hora mal registrado por la fuente. Decision: no se corrige 'adivinando' el valor correcto; se anula el salario (`salario_min/max/promedio = NaN`, `tiene_salario_publicado=False`) para que no contamine ni el entrenamiento ni el analisis de cobertura. Queda documentado aqui, en este log, para trazabilidad.
-
-3. **Categoria `industria`='Unknown'**: ya resuelta en el paso anterior (Scrum 17), se incluye aqui porque tambien es, en el fondo, una inconsistencia de idioma/formato respecto al resto del catalogo.
-
-4. **Fechas (`fecha_publicacion`, `fecha_extraccion`)**: se revisaron, las 177 fechas son validas y estan dentro de un rango logico (marzo-septiembre 2026); no se encontraron fechas futuras ni invertidas.
-
-5. **Texto (`titulo_puesto`, `empresa`)**: no se encontraron espacios dobles ni espacios al inicio/fin. Las mayusculas/minusculas distintas entre empresas (ej. 'KONE' vs 'Modatelas') se dejan tal cual: es el nombre real de cada empresa, no un error de captura.
+1. **Salarios inverosimiles:** 36 vacantes declaraban un salario anual menor a $57,492 (la mitad del salario minimo anual 2026, $114,984). Suelen ser pagos por hora, por dia o por semana capturados como anuales, o vacantes remotas pagadas en otra moneda. No se corrigen adivinando: se anula el salario (`tiene_salario_publicado=False`). Ejemplos:
+   - 'Commodity Manager - TTC' (Coahuila): $4
+   - 'CHOFER EJECUTIVO con experiencia comprobable' (Quintana Roo): $246
+   - 'Coordinador Médico y Salud Ocupacional' (Tlaxcala): $330
+   - 'Demostrador degustador para laborar Chedraui Diamante.' (Guerrero): $525
+   - 'Almacenista montacarguista' (Tamaulipas): $5,200
+   - 'promotor de ventas cambaceo - Aguascalientes Aguascalientes' (Aguascalientes): $6,120
+2. **Rango salarial:** `salario_min` = `salario_max` en el 75% de las vacantes con salario (Guerrero (mar-sep 2026): 100%, Nacional (2026-12-08): 74%). En el resto se usa el punto medio del rango (`salario_promedio`).
+3. **Salario estimado vs. publicado:** la extraccion nacional trae el indicador `salary_is_predicted` de Adzuna: 1821 salarios publicados por el empleador y 0 estimados por Adzuna. En la extraccion de Guerrero ese dato no se guardo (105 salarios sin indicador).
+4. **Fechas:** publicaciones entre 2025-12-13 y 2026-12-08; ninguna posterior a su fecha de extraccion: OK.
+5. **Texto:** se quitaron espacios dobles y al inicio/fin en titulo, empresa, estado y ciudad.
 
 ## Scrum 19 - Validar el dataset limpio
 
 - [OK] Sin duplicados por id_vacante
 - [OK] Sin duplicados por contenido (titulo+empresa+ciudad)
-- [OK] Sin salarios negativos o cero
+- [OK] Salarios >= $57,492
 - [OK] tiene_salario_publicado coincide con salario_promedio no nulo
-- [OK] moneda unica (MXN)
-- [OK] Sin columna 'Unknown' restante
-- [OK] Todas las columnas de campos_requeridos.md presentes
+- [OK] Moneda unica (MXN)
+- [OK] Sin categorias 'Unknown'
+- [OK] Las 20 columnas requeridas presentes
+- [OK] Estado conocido en todas las vacantes
 
 **Resultado global: VALIDO**
 
-Resumen: se partio de 187 registros, se eliminaron 10 duplicados por contenido, y se dejo el dataset final en 177 registros (113 con salario publicado utilizable para entrenamiento, 64 solo para analisis descriptivo de cobertura).
+Resumen: 2137 registros consolidados -> 2025 despues de limpiar; 1926 con salario utilizable para entrenamiento, de los cuales 289 son de Guerrero. Estados con salario: 32.

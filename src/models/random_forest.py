@@ -7,7 +7,7 @@ from utils_datos import cargar_train_test, MODELS_DIR, REPORTS_DIR
 
 
 # ---------------------------------------------------------------------------
-# Scrum 31 - Implementar Random Forest
+# Scrum 33 - Implementar Random Forest
 # ---------------------------------------------------------------------------
 def crear_modelo_rf():
     """Define el Random Forest con hiperparametros conservadores (dataset chico)."""
@@ -19,7 +19,7 @@ def crear_modelo_rf():
 
 
 # ---------------------------------------------------------------------------
-# Scrum 32 - Entrenar modelo Random Forest
+# Scrum 34 - Entrenar el modelo Random Forest
 # ---------------------------------------------------------------------------
 if __name__ == "__main__":
     X_train, y_train, X_test, y_test = cargar_train_test()
@@ -41,15 +41,15 @@ if __name__ == "__main__":
     )
     tabla_imp = "\n".join(f"- `{c}`: {v:.1%}" for c, v in importancias.items())
 
-    texto = f"""# Evidencia: Random Forest (Scrums 31-32)
+    texto = f"""# Evidencia: Random Forest (Scrums 33-34)
 
-## Scrum 31 - Implementar Random Forest
+## Scrum 33 - Implementar Random Forest
 Modelo: `RandomForestRegressor` de scikit-learn.
 Hiperparametros: `n_estimators=200`, `max_depth=5`, `random_state=42` (los mismos de la corrida de referencia de `modelos_predictivos.py`).
 Se usan valores conservadores porque solo hay {len(X_train)} registros de entrenamiento:
 un bosque muy profundo memorizaria los datos en vez de aprender patrones.
 
-## Scrum 32 - Entrenar modelo Random Forest
+## Scrum 34 - Entrenar el modelo Random Forest
 Entrenado con {len(X_train)} registros y {X_train.shape[1]} columnas. Modelo guardado en `models/random_forest.joblib`.
 
 | Conjunto | MAE (MXN) | R2 |

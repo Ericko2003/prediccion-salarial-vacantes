@@ -1,0 +1,5 @@
+﻿modelo,final,mae_prueba,r2_prueba,mae_cv,mae_cv_std,r2_cv
+Random Forest (inicial),False,67577.6137,0.4233,51006.7095,11115.2064,0.4149
+XGBoost (inicial),False,68970.912,0.348,59858.128,7606.1666,0.1461
+Random Forest (ajustado),False,67577.6137,0.4233,51006.7095,11115.2064,0.4149
+XGBoost (ajustado),True,66810.7942,0.4472,52395.9762,11097.4054,0.3583

@@ -1,0 +1,13 @@
+﻿modelo,conjunto,n_variables,mae,mae_ic_inf,mae_ic_sup,r2
+Ridge,A. Solo Adzuna (3 variables),3,57469.0314,43892.246,71045.8168,0.336
+Ridge,B. + variables del titulo,10,55151.7213,39783.2899,70520.1527,0.3702
+Ridge,C. + empresa y fechas,12,56649.051,40765.3451,72532.7569,0.347
+Ridge,D. + ENOE (modelo completo),13,56931.2165,40837.0407,73025.3924,0.3428
+Random Forest,A. Solo Adzuna (3 variables),3,59429.58,45179.0515,73680.1085,0.2852
+Random Forest,B. + variables del titulo,10,53186.7446,37153.2983,69220.1908,0.3809
+Random Forest,C. + empresa y fechas,12,51942.3433,36401.4522,67483.2344,0.429
+Random Forest,D. + ENOE (modelo completo),13,52067.3782,36751.6753,67383.081,0.4257
+XGBoost,A. Solo Adzuna (3 variables),3,56320.6448,42824.4029,69816.8868,0.3548
+XGBoost,B. + variables del titulo,10,50515.6224,35705.8632,65325.3815,0.4445
+XGBoost,C. + empresa y fechas,12,51640.0499,36589.8207,66690.2792,0.4158
+XGBoost,D. + ENOE (modelo completo),13,50449.5051,34459.3173,66439.6928,0.4316

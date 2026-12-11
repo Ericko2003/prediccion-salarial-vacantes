@@ -1,7 +1,12 @@
-﻿pandas
-numpy
-scikit-learn
-xgboost
-matplotlib
-seaborn
-jupyter
+# Versiones exactas con las que se obtuvieron los resultados (Python 3.10.11)
+pandas==2.3.3
+numpy==2.2.6
+scipy==1.15.3
+scikit-learn==1.7.2
+xgboost==3.2.0
+joblib==1.6.0
+matplotlib==3.10.9
+seaborn==0.13.2
+openpyxl==3.1.5
+streamlit==1.50.0
+jupyter==1.1.1

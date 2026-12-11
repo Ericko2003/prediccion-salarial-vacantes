@@ -5,11 +5,19 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.compose import ColumnTransformer
 from sklearn.pipeline import Pipeline
+import joblib
+
+from variables_derivadas import (
+    agregar_variables, CATEGORICAS_DERIVADAS, BINARIAS_DERIVADAS,
+    NUMERICAS_DERIVADAS, EXTERNAS, DESCRIPCION,
+)
 
 ROOT = Path(__file__).resolve().parents[2]  # carpeta raiz del proyecto
 ENTRADA = ROOT / "data" / "processed" / "dataset_limpio_adzuna.csv"
 SALIDA_DIR = ROOT / "data" / "processed"
 REPORTS_DIR = ROOT / "reports"
+MODELS_DIR = ROOT / "models"
+MODELS_DIR.mkdir(parents=True, exist_ok=True)
 REPORTS_DIR.mkdir(parents=True, exist_ok=True)
 SALIDA_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -65,11 +73,53 @@ for c, cobertura in reporte_cobertura.items():
     else:
         seleccionadas.append((c, cobertura, n_valores_unicos))
 
-# ubicacion_estado es constante (todo es Guerrero): ya cae en "nunique <= 1" arriba,
-# asi que ya quedo en descartadas automaticamente (no se vuelve a agregar).
+# Con el dataset nacional, la ubicacion se representa con el estado (32 categorias). La ciudad tiene
+# ~200 valores distintos, la mayoria con muy pocas vacantes: como variable one-hot agregaria ~200 columnas
+# casi vacias y favoreceria el sobreajuste, por lo que se descarta para el modelo (se usa en el EDA).
+seleccionadas = [x for x in seleccionadas if x[0] != "ubicacion_ciudad"]
+descartadas.append(("ubicacion_ciudad", reporte_cobertura["ubicacion_ciudad"], df["ubicacion_ciudad"].nunique()))
 
 cols_numericas = [c for c, _, _ in seleccionadas if pd.api.types.is_numeric_dtype(df[c])]
 cols_categoricas = [c for c, _, _ in seleccionadas if c not in cols_numericas]
+
+# ---------------------------------------------------------------------------
+# Scrum 20 (ampliacion) - Ingenieria de caracteristicas
+# ---------------------------------------------------------------------------
+# Con solo 3 variables utiles el modelo no distingue entre puestos muy distintos
+# de la misma industria/ciudad. Se derivan variables adicionales de columnas que
+# Adzuna SI entrega (titulo_puesto, empresa, fechas). Ver variables_derivadas.py.
+df = agregar_variables(df)
+cols_categoricas = cols_categoricas + CATEGORICAS_DERIVADAS
+assert df["ingreso_ref_enoe"].notna().all(), "Falta correr src/etl/enoe_referencia.py"
+cols_numericas = cols_numericas + BINARIAS_DERIVADAS + NUMERICAS_DERIVADAS + EXTERNAS
+
+def _resumen_derivada(c):
+    if c in CATEGORICAS_DERIVADAS:
+        dist = df[c].value_counts()
+        return ", ".join(f"{k} ({v})" for k, v in dist.items())
+    if c in BINARIAS_DERIVADAS:
+        return f"{int(df[c].sum())} de {len(df)} vacantes con valor 1"
+    return f"min {df[c].min()}, mediana {df[c].median():.0f}, max {df[c].max()}"
+
+tabla_derivadas = "\n".join(
+    f"- `{c}`: {DESCRIPCION[c]}\n  Distribucion: {_resumen_derivada(c)}"
+    for c in CATEGORICAS_DERIVADAS + BINARIAS_DERIVADAS + NUMERICAS_DERIVADAS + EXTERNAS
+)
+registrar(
+    "Scrum 20 (ampliacion) - Variables derivadas",
+    f"Para ampliar el modelo mas alla de 3 variables se agregaron "
+    f"{len(CATEGORICAS_DERIVADAS) + len(BINARIAS_DERIVADAS) + len(NUMERICAS_DERIVADAS) + len(EXTERNAS)} "
+    f"variables nuevas:\n\n"
+    f"- {len(CATEGORICAS_DERIVADAS) + len(BINARIAS_DERIVADAS) + len(NUMERICAS_DERIVADAS)} derivadas de los "
+    f"datos de Adzuna con reglas deterministas (palabras clave del titulo, conteo por empresa y "
+    f"diferencia de fechas). No se inventan datos: si el titulo no menciona algo, la variable queda "
+    f"en su categoria por defecto o en 0.\n"
+    f"- {len(EXTERNAS)} de una fuente externa, la ENOE 2026-2T del INEGI: el ingreso mediano del grupo "
+    f"de ocupacion al que corresponde el puesto (ver `log_enoe.md`).\n\n{tabla_derivadas}\n\n"
+    f"Total de variables predictoras: {len(cols_categoricas) + len(cols_numericas)} "
+    f"({len(cols_categoricas)} categoricas: {', '.join(cols_categoricas)}; "
+    f"{len(cols_numericas)} numericas/binarias: {', '.join(cols_numericas)}).",
+)
 
 tabla_sel = "\n".join(
     f"- `{c}`: {cob:.0%} de cobertura real, {nun} valor(es) distinto(s) -> SE USA"
@@ -91,9 +141,11 @@ registrar(
     f"ni `experiencia_requerida_anios` en su API publica; quedaron en 'No especificado' "
     f"o vacias al 100% desde la etapa de limpieza (Scrum 16-17). Usar una columna "
     f"constante como feature no aporta nada al modelo y se descarta explicitamente en "
-    f"vez de dejarla por inercia. Esto es una limitacion de la fuente de datos, "
-    f"documentada tambien en `analisis_fuentes_datos.md`, y queda pendiente resolverse "
-    f"complementando con otra fuente (ENOE/INEGI) en un sprint futuro.",
+    f"vez de dejarla por inercia. Esto es una limitacion de la fuente de datos; se compensa "
+    f"en parte con variables derivadas del titulo y con la ENOE/INEGI (ver ampliacion abajo).\n\n"
+    f"`ubicacion_ciudad` si tiene informacion, pero con {df['ubicacion_ciudad'].nunique()} ciudades "
+    f"distintas (la mayoria con muy pocas vacantes) se descarta para el modelo: la ubicacion entra como "
+    f"`ubicacion_estado` ({df['ubicacion_estado'].nunique()} estados).",
 )
 
 # ---------------------------------------------------------------------------
@@ -144,9 +196,10 @@ registrar(
     f"Variables numericas seleccionadas para escalar: {cols_numericas if cols_numericas else '(ninguna, ver Scrum 20)'}.\n"
     f"Se usa `StandardScaler` (resta la media, divide entre la desviacion estandar), "
     f"que es el metodo estandar antes de entrenar modelos que combinan variables "
-    f"numericas y categoricas. El pipeline queda armado y lista para usarse en cuanto "
-    f"haya una variable numerica real (por ejemplo, si se complementa con experiencia "
-    f"desde ENOE/INEGI).",
+    f"numericas y categoricas. Las variables numericas provienen de la ingenieria de "
+    f"caracteristicas (Scrum 20, ampliacion); las binarias (0/1) tambien se escalan "
+    f"para mantener un solo tratamiento numerico. El preprocesador ajustado se guarda en "
+    f"`models/preprocesador.joblib` para transformar vacantes nuevas al predecir.",
 )
 
 registrar(
@@ -166,6 +219,12 @@ y = df_mod["salario_promedio"]
 y_log = df_mod["log_salario"]
 
 X_transformado = transformador.fit_transform(X)
+# Se guarda el preprocesador para transformar vacantes nuevas al predecir.
+joblib.dump(
+    {"transformador": transformador, "cols_numericas": cols_numericas,
+     "cols_categoricas": cols_categoricas},
+    MODELS_DIR / "preprocesador.joblib",
+)
 nombres_columnas_finales = (
     cols_numericas
     + list(transformador.named_transformers_["cat"].get_feature_names_out(cols_categoricas))
@@ -186,18 +245,19 @@ registrar(
 # ---------------------------------------------------------------------------
 X_train, X_test, y_train, y_test, ylog_train, ylog_test = train_test_split(
     X_transformado, y, y_log, test_size=0.2, random_state=42,
+    # Estratificado por Guerrero (estado foco): el conjunto de prueba conserva su proporcion de vacantes
+    stratify=(df_mod["ubicacion_estado"] == "Guerrero"),
 )
 
 registrar(
     "Scrum 25 - Dividir los datos para entrenamiento",
-    f"- Division 80/20 con `random_state=42` (reproducible).\n"
+    f"- Division 80/20 con `random_state=42` (reproducible), estratificada para que Guerrero (estado foco) "
+    f"tenga la misma proporcion en entrenamiento y prueba.\n"
     f"- Entrenamiento: {X_train.shape[0]} registros.\n"
-    f"- Prueba: {X_test.shape[0]} registros.\n"
-    f"- Con solo {n_con_salario} registros utilizables, el set de prueba queda chico "
-    f"({X_test.shape[0]} filas): es una limitacion real a reportar, no se puede evaluar "
-    f"el modelo con mucha confianza hasta tener mas datos (mas paginas/ciudades de "
-    f"Adzuna, o complementar con otra fuente). Se documenta aqui para que no se presente "
-    f"como si fuera un dataset grande.",
+    f"- Prueba: {X_test.shape[0]} registros "
+    f"({int((df_mod['ubicacion_estado'] == 'Guerrero').sum() * 0.2):d} aprox. de Guerrero).\n"
+    f"- Ademas del conjunto de prueba, los resultados se confirman con validacion cruzada repetida "
+    f"(`validacion_investigacion.py`), que usa todos los registros y da intervalos de confianza.",
 )
 
 # ---------------------------------------------------------------------------

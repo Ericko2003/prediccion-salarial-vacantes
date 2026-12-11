@@ -1,0 +1,321 @@
+﻿estado,c_ocu11c,grupo_ocupacion,ingreso_ref_enoe,n_muestra,ambito_referencia
+Aguascalientes,1,Profesionales y tecnicos,180600.0,185,Aguascalientes
+Aguascalientes,2,Trabajadores de la educacion,168000.0,1413,Nacional (muestra estatal < 30)
+Aguascalientes,3,Funcionarios y directivos,240000.0,1101,Nacional (muestra estatal < 30)
+Aguascalientes,4,Oficinistas,144000.0,142,Aguascalientes
+Aguascalientes,5,"Trabajadores industriales, artesanos y ayudantes",129000.0,729,Aguascalientes
+Aguascalientes,6,Comerciantes,108000.0,216,Aguascalientes
+Aguascalientes,7,Operadores de transporte,144480.0,147,Aguascalientes
+Aguascalientes,8,Trabajadores en servicios personales,108360.0,251,Aguascalientes
+Aguascalientes,9,Trabajadores en proteccion y vigilancia,168000.0,906,Nacional (muestra estatal < 30)
+Aguascalientes,10,Trabajadores agropecuarios,103200.0,117,Aguascalientes
+Baja California,1,Profesionales y tecnicos,228000.0,293,Baja California
+Baja California,2,Trabajadores de la educacion,204000.0,40,Baja California
+Baja California,3,Funcionarios y directivos,258000.0,33,Baja California
+Baja California,4,Oficinistas,180600.0,352,Baja California
+Baja California,5,"Trabajadores industriales, artesanos y ayudantes",165120.0,1035,Baja California
+Baja California,6,Comerciantes,154800.0,291,Baja California
+Baja California,7,Operadores de transporte,180600.0,144,Baja California
+Baja California,8,Trabajadores en servicios personales,154800.0,399,Baja California
+Baja California,9,Trabajadores en proteccion y vigilancia,168000.0,906,Nacional (muestra estatal < 30)
+Baja California,10,Trabajadores agropecuarios,131580.0,144,Baja California
+Baja California Sur,1,Profesionales y tecnicos,216000.0,244,Baja California Sur
+Baja California Sur,2,Trabajadores de la educacion,216000.0,31,Baja California Sur
+Baja California Sur,3,Funcionarios y directivos,360000.0,53,Baja California Sur
+Baja California Sur,4,Oficinistas,168000.0,310,Baja California Sur
+Baja California Sur,5,"Trabajadores industriales, artesanos y ayudantes",206400.0,447,Baja California Sur
+Baja California Sur,6,Comerciantes,154800.0,189,Baja California Sur
+Baja California Sur,7,Operadores de transporte,180600.0,121,Baja California Sur
+Baja California Sur,8,Trabajadores en servicios personales,144480.0,343,Baja California Sur
+Baja California Sur,9,Trabajadores en proteccion y vigilancia,228000.0,37,Baja California Sur
+Baja California Sur,10,Trabajadores agropecuarios,103200.0,98,Baja California Sur
+Campeche,1,Profesionales y tecnicos,168000.0,424,Campeche
+Campeche,2,Trabajadores de la educacion,192000.0,64,Campeche
+Campeche,3,Funcionarios y directivos,240000.0,59,Campeche
+Campeche,4,Oficinistas,139320.0,516,Campeche
+Campeche,5,"Trabajadores industriales, artesanos y ayudantes",121668.0,628,Campeche
+Campeche,6,Comerciantes,108000.0,408,Campeche
+Campeche,7,Operadores de transporte,144480.0,142,Campeche
+Campeche,8,Trabajadores en servicios personales,103200.0,524,Campeche
+Campeche,9,Trabajadores en proteccion y vigilancia,180000.0,42,Campeche
+Campeche,10,Trabajadores agropecuarios,92880.0,151,Campeche
+Coahuila,1,Profesionales y tecnicos,187200.0,414,Coahuila
+Coahuila,2,Trabajadores de la educacion,144000.0,67,Coahuila
+Coahuila,3,Funcionarios y directivos,257136.0,70,Coahuila
+Coahuila,4,Oficinistas,144480.0,391,Coahuila
+Coahuila,5,"Trabajadores industriales, artesanos y ayudantes",134160.0,1556,Coahuila
+Coahuila,6,Comerciantes,129000.0,315,Coahuila
+Coahuila,7,Operadores de transporte,154800.0,258,Coahuila
+Coahuila,8,Trabajadores en servicios personales,113520.0,447,Coahuila
+Coahuila,9,Trabajadores en proteccion y vigilancia,192000.0,42,Coahuila
+Coahuila,10,Trabajadores agropecuarios,103200.0,64,Coahuila
+Colima,1,Profesionales y tecnicos,180000.0,255,Colima
+Colima,2,Trabajadores de la educacion,199200.0,42,Colima
+Colima,3,Funcionarios y directivos,228000.0,53,Colima
+Colima,4,Oficinistas,168000.0,238,Colima
+Colima,5,"Trabajadores industriales, artesanos y ayudantes",144000.0,429,Colima
+Colima,6,Comerciantes,120000.0,311,Colima
+Colima,7,Operadores de transporte,180600.0,141,Colima
+Colima,8,Trabajadores en servicios personales,120000.0,355,Colima
+Colima,9,Trabajadores en proteccion y vigilancia,206400.0,48,Colima
+Colima,10,Trabajadores agropecuarios,123840.0,183,Colima
+Chiapas,1,Profesionales y tecnicos,156000.0,327,Chiapas
+Chiapas,2,Trabajadores de la educacion,192000.0,86,Chiapas
+Chiapas,3,Funcionarios y directivos,168000.0,46,Chiapas
+Chiapas,4,Oficinistas,120000.0,466,Chiapas
+Chiapas,5,"Trabajadores industriales, artesanos y ayudantes",92880.0,633,Chiapas
+Chiapas,6,Comerciantes,92880.0,536,Chiapas
+Chiapas,7,Operadores de transporte,108360.0,284,Chiapas
+Chiapas,8,Trabajadores en servicios personales,77400.0,560,Chiapas
+Chiapas,9,Trabajadores en proteccion y vigilancia,144000.0,53,Chiapas
+Chiapas,10,Trabajadores agropecuarios,61920.0,191,Chiapas
+Chihuahua,1,Profesionales y tecnicos,196080.0,416,Chihuahua
+Chihuahua,2,Trabajadores de la educacion,216000.0,57,Chihuahua
+Chihuahua,3,Funcionarios y directivos,361200.0,47,Chihuahua
+Chihuahua,4,Oficinistas,154800.0,338,Chihuahua
+Chihuahua,5,"Trabajadores industriales, artesanos y ayudantes",144480.0,1412,Chihuahua
+Chihuahua,6,Comerciantes,144480.0,278,Chihuahua
+Chihuahua,7,Operadores de transporte,165120.0,133,Chihuahua
+Chihuahua,8,Trabajadores en servicios personales,129000.0,394,Chihuahua
+Chihuahua,9,Trabajadores en proteccion y vigilancia,168000.0,30,Chihuahua
+Chihuahua,10,Trabajadores agropecuarios,108360.0,67,Chihuahua
+Ciudad de México,1,Profesionales y tecnicos,240000.0,223,Ciudad de México
+Ciudad de México,2,Trabajadores de la educacion,180000.0,32,Ciudad de México
+Ciudad de México,3,Funcionarios y directivos,360000.0,52,Ciudad de México
+Ciudad de México,4,Oficinistas,168000.0,207,Ciudad de México
+Ciudad de México,5,"Trabajadores industriales, artesanos y ayudantes",129000.0,213,Ciudad de México
+Ciudad de México,6,Comerciantes,103200.0,160,Ciudad de México
+Ciudad de México,7,Operadores de transporte,144000.0,61,Ciudad de México
+Ciudad de México,8,Trabajadores en servicios personales,112800.0,240,Ciudad de México
+Ciudad de México,9,Trabajadores en proteccion y vigilancia,168000.0,906,Nacional (muestra estatal < 30)
+Ciudad de México,10,Trabajadores agropecuarios,92880.0,3822,Nacional (muestra estatal < 30)
+Durango,1,Profesionales y tecnicos,156000.0,246,Durango
+Durango,2,Trabajadores de la educacion,180000.0,53,Durango
+Durango,3,Funcionarios y directivos,206400.0,33,Durango
+Durango,4,Oficinistas,123840.0,277,Durango
+Durango,5,"Trabajadores industriales, artesanos y ayudantes",113520.0,821,Durango
+Durango,6,Comerciantes,108000.0,286,Durango
+Durango,7,Operadores de transporte,144480.0,176,Durango
+Durango,8,Trabajadores en servicios personales,103200.0,371,Durango
+Durango,9,Trabajadores en proteccion y vigilancia,180600.0,34,Durango
+Durango,10,Trabajadores agropecuarios,108000.0,98,Durango
+Guanajuato,1,Profesionales y tecnicos,168000.0,206,Guanajuato
+Guanajuato,2,Trabajadores de la educacion,168000.0,43,Guanajuato
+Guanajuato,3,Funcionarios y directivos,240000.0,1101,Nacional (muestra estatal < 30)
+Guanajuato,4,Oficinistas,134160.0,258,Guanajuato
+Guanajuato,5,"Trabajadores industriales, artesanos y ayudantes",129000.0,1167,Guanajuato
+Guanajuato,6,Comerciantes,103200.0,318,Guanajuato
+Guanajuato,7,Operadores de transporte,132000.0,174,Guanajuato
+Guanajuato,8,Trabajadores en servicios personales,98400.0,364,Guanajuato
+Guanajuato,9,Trabajadores en proteccion y vigilancia,168000.0,906,Nacional (muestra estatal < 30)
+Guanajuato,10,Trabajadores agropecuarios,87720.0,127,Guanajuato
+Guerrero,1,Profesionales y tecnicos,180000.0,96,Guerrero
+Guerrero,2,Trabajadores de la educacion,168000.0,1413,Nacional (muestra estatal < 30)
+Guerrero,3,Funcionarios y directivos,240000.0,1101,Nacional (muestra estatal < 30)
+Guerrero,4,Oficinistas,120000.0,162,Guerrero
+Guerrero,5,"Trabajadores industriales, artesanos y ayudantes",108360.0,413,Guerrero
+Guerrero,6,Comerciantes,103200.0,215,Guerrero
+Guerrero,7,Operadores de transporte,120000.0,104,Guerrero
+Guerrero,8,Trabajadores en servicios personales,96000.0,336,Guerrero
+Guerrero,9,Trabajadores en proteccion y vigilancia,168000.0,906,Nacional (muestra estatal < 30)
+Guerrero,10,Trabajadores agropecuarios,92880.0,66,Guerrero
+Hidalgo,1,Profesionales y tecnicos,180000.0,230,Hidalgo
+Hidalgo,2,Trabajadores de la educacion,192000.0,69,Hidalgo
+Hidalgo,3,Funcionarios y directivos,240000.0,1101,Nacional (muestra estatal < 30)
+Hidalgo,4,Oficinistas,136800.0,187,Hidalgo
+Hidalgo,5,"Trabajadores industriales, artesanos y ayudantes",103200.0,448,Hidalgo
+Hidalgo,6,Comerciantes,92880.0,242,Hidalgo
+Hidalgo,7,Operadores de transporte,108360.0,121,Hidalgo
+Hidalgo,8,Trabajadores en servicios personales,96000.0,269,Hidalgo
+Hidalgo,9,Trabajadores en proteccion y vigilancia,156000.0,30,Hidalgo
+Hidalgo,10,Trabajadores agropecuarios,90300.0,76,Hidalgo
+Jalisco,1,Profesionales y tecnicos,190920.0,197,Jalisco
+Jalisco,2,Trabajadores de la educacion,168000.0,1413,Nacional (muestra estatal < 30)
+Jalisco,3,Funcionarios y directivos,240000.0,1101,Nacional (muestra estatal < 30)
+Jalisco,4,Oficinistas,144000.0,219,Jalisco
+Jalisco,5,"Trabajadores industriales, artesanos y ayudantes",129000.0,702,Jalisco
+Jalisco,6,Comerciantes,113520.0,273,Jalisco
+Jalisco,7,Operadores de transporte,154800.0,113,Jalisco
+Jalisco,8,Trabajadores en servicios personales,113520.0,281,Jalisco
+Jalisco,9,Trabajadores en proteccion y vigilancia,168000.0,906,Nacional (muestra estatal < 30)
+Jalisco,10,Trabajadores agropecuarios,118680.0,139,Jalisco
+Estado de México,1,Profesionales y tecnicos,168000.0,259,Estado de México
+Estado de México,2,Trabajadores de la educacion,127200.0,53,Estado de México
+Estado de México,3,Funcionarios y directivos,240000.0,1101,Nacional (muestra estatal < 30)
+Estado de México,4,Oficinistas,124800.0,324,Estado de México
+Estado de México,5,"Trabajadores industriales, artesanos y ayudantes",118680.0,990,Estado de México
+Estado de México,6,Comerciantes,103200.0,370,Estado de México
+Estado de México,7,Operadores de transporte,144480.0,211,Estado de México
+Estado de México,8,Trabajadores en servicios personales,103200.0,446,Estado de México
+Estado de México,9,Trabajadores en proteccion y vigilancia,144000.0,31,Estado de México
+Estado de México,10,Trabajadores agropecuarios,86688.0,95,Estado de México
+Michoacán,1,Profesionales y tecnicos,168000.0,209,Michoacán
+Michoacán,2,Trabajadores de la educacion,168000.0,39,Michoacán
+Michoacán,3,Funcionarios y directivos,240000.0,1101,Nacional (muestra estatal < 30)
+Michoacán,4,Oficinistas,120000.0,203,Michoacán
+Michoacán,5,"Trabajadores industriales, artesanos y ayudantes",113520.0,499,Michoacán
+Michoacán,6,Comerciantes,100716.0,254,Michoacán
+Michoacán,7,Operadores de transporte,129000.0,102,Michoacán
+Michoacán,8,Trabajadores en servicios personales,103200.0,287,Michoacán
+Michoacán,9,Trabajadores en proteccion y vigilancia,139200.0,42,Michoacán
+Michoacán,10,Trabajadores agropecuarios,92880.0,275,Michoacán
+Morelos,1,Profesionales y tecnicos,144000.0,106,Morelos
+Morelos,2,Trabajadores de la educacion,168000.0,1413,Nacional (muestra estatal < 30)
+Morelos,3,Funcionarios y directivos,240000.0,1101,Nacional (muestra estatal < 30)
+Morelos,4,Oficinistas,120000.0,94,Morelos
+Morelos,5,"Trabajadores industriales, artesanos y ayudantes",103200.0,382,Morelos
+Morelos,6,Comerciantes,92880.0,167,Morelos
+Morelos,7,Operadores de transporte,120000.0,84,Morelos
+Morelos,8,Trabajadores en servicios personales,92880.0,321,Morelos
+Morelos,9,Trabajadores en proteccion y vigilancia,168000.0,906,Nacional (muestra estatal < 30)
+Morelos,10,Trabajadores agropecuarios,92880.0,146,Morelos
+Nayarit,1,Profesionales y tecnicos,168000.0,290,Nayarit
+Nayarit,2,Trabajadores de la educacion,192000.0,55,Nayarit
+Nayarit,3,Funcionarios y directivos,192000.0,40,Nayarit
+Nayarit,4,Oficinistas,144000.0,315,Nayarit
+Nayarit,5,"Trabajadores industriales, artesanos y ayudantes",134160.0,524,Nayarit
+Nayarit,6,Comerciantes,112800.0,381,Nayarit
+Nayarit,7,Operadores de transporte,154800.0,149,Nayarit
+Nayarit,8,Trabajadores en servicios personales,115800.0,454,Nayarit
+Nayarit,9,Trabajadores en proteccion y vigilancia,160800.0,60,Nayarit
+Nayarit,10,Trabajadores agropecuarios,120000.0,201,Nayarit
+Nuevo León,1,Profesionales y tecnicos,216000.0,263,Nuevo León
+Nuevo León,2,Trabajadores de la educacion,168000.0,1413,Nacional (muestra estatal < 30)
+Nuevo León,3,Funcionarios y directivos,360000.0,46,Nuevo León
+Nuevo León,4,Oficinistas,154800.0,334,Nuevo León
+Nuevo León,5,"Trabajadores industriales, artesanos y ayudantes",154800.0,926,Nuevo León
+Nuevo León,6,Comerciantes,139320.0,209,Nuevo León
+Nuevo León,7,Operadores de transporte,180000.0,207,Nuevo León
+Nuevo León,8,Trabajadores en servicios personales,129000.0,376,Nuevo León
+Nuevo León,9,Trabajadores en proteccion y vigilancia,168000.0,906,Nacional (muestra estatal < 30)
+Nuevo León,10,Trabajadores agropecuarios,103200.0,35,Nuevo León
+Oaxaca,1,Profesionales y tecnicos,144000.0,152,Oaxaca
+Oaxaca,2,Trabajadores de la educacion,192000.0,55,Oaxaca
+Oaxaca,3,Funcionarios y directivos,240000.0,1101,Nacional (muestra estatal < 30)
+Oaxaca,4,Oficinistas,132000.0,172,Oaxaca
+Oaxaca,5,"Trabajadores industriales, artesanos y ayudantes",123840.0,387,Oaxaca
+Oaxaca,6,Comerciantes,92880.0,233,Oaxaca
+Oaxaca,7,Operadores de transporte,108000.0,95,Oaxaca
+Oaxaca,8,Trabajadores en servicios personales,96000.0,208,Oaxaca
+Oaxaca,9,Trabajadores en proteccion y vigilancia,144000.0,35,Oaxaca
+Oaxaca,10,Trabajadores agropecuarios,92880.0,92,Oaxaca
+Puebla,1,Profesionales y tecnicos,168000.0,195,Puebla
+Puebla,2,Trabajadores de la educacion,168000.0,39,Puebla
+Puebla,3,Funcionarios y directivos,240000.0,1101,Nacional (muestra estatal < 30)
+Puebla,4,Oficinistas,120000.0,200,Puebla
+Puebla,5,"Trabajadores industriales, artesanos y ayudantes",98040.0,772,Puebla
+Puebla,6,Comerciantes,92880.0,291,Puebla
+Puebla,7,Operadores de transporte,129000.0,116,Puebla
+Puebla,8,Trabajadores en servicios personales,92880.0,316,Puebla
+Puebla,9,Trabajadores en proteccion y vigilancia,180600.0,30,Puebla
+Puebla,10,Trabajadores agropecuarios,92880.0,150,Puebla
+Querétaro,1,Profesionales y tecnicos,180600.0,216,Querétaro
+Querétaro,2,Trabajadores de la educacion,168000.0,1413,Nacional (muestra estatal < 30)
+Querétaro,3,Funcionarios y directivos,240000.0,1101,Nacional (muestra estatal < 30)
+Querétaro,4,Oficinistas,132000.0,140,Querétaro
+Querétaro,5,"Trabajadores industriales, artesanos y ayudantes",129000.0,684,Querétaro
+Querétaro,6,Comerciantes,108360.0,176,Querétaro
+Querétaro,7,Operadores de transporte,144480.0,126,Querétaro
+Querétaro,8,Trabajadores en servicios personales,108360.0,247,Querétaro
+Querétaro,9,Trabajadores en proteccion y vigilancia,168000.0,906,Nacional (muestra estatal < 30)
+Querétaro,10,Trabajadores agropecuarios,103200.0,83,Querétaro
+Quintana Roo,1,Profesionales y tecnicos,192000.0,200,Quintana Roo
+Quintana Roo,2,Trabajadores de la educacion,168000.0,35,Quintana Roo
+Quintana Roo,3,Funcionarios y directivos,240000.0,39,Quintana Roo
+Quintana Roo,4,Oficinistas,144000.0,309,Quintana Roo
+Quintana Roo,5,"Trabajadores industriales, artesanos y ayudantes",180600.0,578,Quintana Roo
+Quintana Roo,6,Comerciantes,118680.0,264,Quintana Roo
+Quintana Roo,7,Operadores de transporte,154800.0,145,Quintana Roo
+Quintana Roo,8,Trabajadores en servicios personales,120852.0,618,Quintana Roo
+Quintana Roo,9,Trabajadores en proteccion y vigilancia,168000.0,906,Nacional (muestra estatal < 30)
+Quintana Roo,10,Trabajadores agropecuarios,92880.0,3822,Nacional (muestra estatal < 30)
+San Luis Potosí,1,Profesionales y tecnicos,175440.0,199,San Luis Potosí
+San Luis Potosí,2,Trabajadores de la educacion,192000.0,50,San Luis Potosí
+San Luis Potosí,3,Funcionarios y directivos,240000.0,1101,Nacional (muestra estatal < 30)
+San Luis Potosí,4,Oficinistas,134160.0,176,San Luis Potosí
+San Luis Potosí,5,"Trabajadores industriales, artesanos y ayudantes",123840.0,579,San Luis Potosí
+San Luis Potosí,6,Comerciantes,103200.0,200,San Luis Potosí
+San Luis Potosí,7,Operadores de transporte,144480.0,131,San Luis Potosí
+San Luis Potosí,8,Trabajadores en servicios personales,110400.0,267,San Luis Potosí
+San Luis Potosí,9,Trabajadores en proteccion y vigilancia,168000.0,906,Nacional (muestra estatal < 30)
+San Luis Potosí,10,Trabajadores agropecuarios,92880.0,131,San Luis Potosí
+Sinaloa,1,Profesionales y tecnicos,168000.0,273,Sinaloa
+Sinaloa,2,Trabajadores de la educacion,168000.0,39,Sinaloa
+Sinaloa,3,Funcionarios y directivos,264000.0,45,Sinaloa
+Sinaloa,4,Oficinistas,132000.0,269,Sinaloa
+Sinaloa,5,"Trabajadores industriales, artesanos y ayudantes",129000.0,436,Sinaloa
+Sinaloa,6,Comerciantes,117600.0,278,Sinaloa
+Sinaloa,7,Operadores de transporte,154800.0,108,Sinaloa
+Sinaloa,8,Trabajadores en servicios personales,113520.0,296,Sinaloa
+Sinaloa,9,Trabajadores en proteccion y vigilancia,168000.0,906,Nacional (muestra estatal < 30)
+Sinaloa,10,Trabajadores agropecuarios,114552.0,136,Sinaloa
+Sonora,1,Profesionales y tecnicos,192000.0,283,Sonora
+Sonora,2,Trabajadores de la educacion,192000.0,43,Sonora
+Sonora,3,Funcionarios y directivos,232200.0,54,Sonora
+Sonora,4,Oficinistas,144000.0,249,Sonora
+Sonora,5,"Trabajadores industriales, artesanos y ayudantes",134160.0,617,Sonora
+Sonora,6,Comerciantes,129000.0,189,Sonora
+Sonora,7,Operadores de transporte,144480.0,117,Sonora
+Sonora,8,Trabajadores en servicios personales,120000.0,264,Sonora
+Sonora,9,Trabajadores en proteccion y vigilancia,168000.0,906,Nacional (muestra estatal < 30)
+Sonora,10,Trabajadores agropecuarios,114552.0,183,Sonora
+Tabasco,1,Profesionales y tecnicos,144000.0,211,Tabasco
+Tabasco,2,Trabajadores de la educacion,192000.0,38,Tabasco
+Tabasco,3,Funcionarios y directivos,216000.0,33,Tabasco
+Tabasco,4,Oficinistas,120000.0,223,Tabasco
+Tabasco,5,"Trabajadores industriales, artesanos y ayudantes",123840.0,381,Tabasco
+Tabasco,6,Comerciantes,103200.0,258,Tabasco
+Tabasco,7,Operadores de transporte,129000.0,151,Tabasco
+Tabasco,8,Trabajadores en servicios personales,96000.0,319,Tabasco
+Tabasco,9,Trabajadores en proteccion y vigilancia,168000.0,906,Nacional (muestra estatal < 30)
+Tabasco,10,Trabajadores agropecuarios,77400.0,93,Tabasco
+Tamaulipas,1,Profesionales y tecnicos,180600.0,300,Tamaulipas
+Tamaulipas,2,Trabajadores de la educacion,180000.0,45,Tamaulipas
+Tamaulipas,3,Funcionarios y directivos,240000.0,1101,Nacional (muestra estatal < 30)
+Tamaulipas,4,Oficinistas,154800.0,342,Tamaulipas
+Tamaulipas,5,"Trabajadores industriales, artesanos y ayudantes",154800.0,1150,Tamaulipas
+Tamaulipas,6,Comerciantes,129000.0,305,Tamaulipas
+Tamaulipas,7,Operadores de transporte,165120.0,200,Tamaulipas
+Tamaulipas,8,Trabajadores en servicios personales,113520.0,437,Tamaulipas
+Tamaulipas,9,Trabajadores en proteccion y vigilancia,168000.0,906,Nacional (muestra estatal < 30)
+Tamaulipas,10,Trabajadores agropecuarios,92880.0,69,Tamaulipas
+Tlaxcala,1,Profesionales y tecnicos,154800.0,106,Tlaxcala
+Tlaxcala,2,Trabajadores de la educacion,168000.0,37,Tlaxcala
+Tlaxcala,3,Funcionarios y directivos,240000.0,1101,Nacional (muestra estatal < 30)
+Tlaxcala,4,Oficinistas,126000.0,123,Tlaxcala
+Tlaxcala,5,"Trabajadores industriales, artesanos y ayudantes",103200.0,727,Tlaxcala
+Tlaxcala,6,Comerciantes,92880.0,209,Tlaxcala
+Tlaxcala,7,Operadores de transporte,123840.0,104,Tlaxcala
+Tlaxcala,8,Trabajadores en servicios personales,91200.0,230,Tlaxcala
+Tlaxcala,9,Trabajadores en proteccion y vigilancia,168000.0,906,Nacional (muestra estatal < 30)
+Tlaxcala,10,Trabajadores agropecuarios,77400.0,118,Tlaxcala
+Veracruz,1,Profesionales y tecnicos,163200.0,264,Veracruz
+Veracruz,2,Trabajadores de la educacion,129600.0,45,Veracruz
+Veracruz,3,Funcionarios y directivos,180600.0,43,Veracruz
+Veracruz,4,Oficinistas,120000.0,292,Veracruz
+Veracruz,5,"Trabajadores industriales, artesanos y ayudantes",114000.0,682,Veracruz
+Veracruz,6,Comerciantes,103200.0,369,Veracruz
+Veracruz,7,Operadores de transporte,144480.0,182,Veracruz
+Veracruz,8,Trabajadores en servicios personales,99072.0,529,Veracruz
+Veracruz,9,Trabajadores en proteccion y vigilancia,192000.0,31,Veracruz
+Veracruz,10,Trabajadores agropecuarios,77400.0,185,Veracruz
+Yucatán,1,Profesionales y tecnicos,180600.0,248,Yucatán
+Yucatán,2,Trabajadores de la educacion,180000.0,44,Yucatán
+Yucatán,3,Funcionarios y directivos,247200.0,46,Yucatán
+Yucatán,4,Oficinistas,134160.0,281,Yucatán
+Yucatán,5,"Trabajadores industriales, artesanos y ayudantes",129000.0,578,Yucatán
+Yucatán,6,Comerciantes,103200.0,266,Yucatán
+Yucatán,7,Operadores de transporte,144000.0,96,Yucatán
+Yucatán,8,Trabajadores en servicios personales,103200.0,341,Yucatán
+Yucatán,9,Trabajadores en proteccion y vigilancia,168000.0,906,Nacional (muestra estatal < 30)
+Yucatán,10,Trabajadores agropecuarios,92880.0,130,Yucatán
+Zacatecas,1,Profesionales y tecnicos,168000.0,210,Zacatecas
+Zacatecas,2,Trabajadores de la educacion,183600.0,69,Zacatecas
+Zacatecas,3,Funcionarios y directivos,240000.0,1101,Nacional (muestra estatal < 30)
+Zacatecas,4,Oficinistas,126912.0,189,Zacatecas
+Zacatecas,5,"Trabajadores industriales, artesanos y ayudantes",118680.0,552,Zacatecas
+Zacatecas,6,Comerciantes,103200.0,200,Zacatecas
+Zacatecas,7,Operadores de transporte,129000.0,89,Zacatecas
+Zacatecas,8,Trabajadores en servicios personales,98040.0,210,Zacatecas
+Zacatecas,9,Trabajadores en proteccion y vigilancia,168000.0,906,Nacional (muestra estatal < 30)
+Zacatecas,10,Trabajadores agropecuarios,92880.0,146,Zacatecas

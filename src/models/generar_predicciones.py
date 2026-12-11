@@ -43,28 +43,47 @@ plt.close(fig)
 # ---------------------------------------------------------------------------
 # 2) Prediccion para vacantes NUEVAS (ejemplos)
 # ---------------------------------------------------------------------------
-def predecir_vacante(industria, ciudad, tipo_empleo):
-    """Arma una fila con las columnas one-hot del modelo y devuelve la prediccion de ambos modelos."""
-    fila = pd.DataFrame(0, index=[0], columns=X_train.columns)
-    for col in (f"industria_{industria}", f"ubicacion_ciudad_{ciudad}", f"tipo_empleo_{tipo_empleo}"):
-        if col in fila.columns:
-            fila[col] = 1
-        else:
-            print(f"Aviso: la categoria '{col}' no existe en el entrenamiento, se ignora.")
-    return rf.predict(fila)[0], xgb.predict(fila)[0]
+import sys
+sys.path.insert(0, str(MODELS_DIR.parent / "src" / "features"))
+from variables_derivadas import agregar_variables
+
+prep = joblib.load(MODELS_DIR / "preprocesador.joblib")
+df_limpio = pd.read_csv(MODELS_DIR.parent / "data" / "processed" / "dataset_limpio_adzuna.csv")
+
+
+def predecir_vacante(titulo, empresa, industria, estado, tipo_empleo,
+                     fecha_publicacion="2026-09-20", fecha_extraccion="2026-09-25"):
+    """Deriva las variables de la vacante, aplica el preprocesador y predice con ambos modelos."""
+    nueva = pd.DataFrame([{
+        "titulo_puesto": titulo, "empresa": empresa, "industria": industria,
+        "ubicacion_estado": estado, "tipo_empleo": tipo_empleo,
+        "fecha_publicacion": fecha_publicacion, "fecha_extraccion": fecha_extraccion,
+    }])
+    # Se calcula junto con el dataset para que n_vacantes_empresa cuente igual que al entrenar
+    base = pd.concat([df_limpio, nueva], ignore_index=True)
+    fila = agregar_variables(base).iloc[[-1]]
+    fila_t = pd.DataFrame(
+        prep["transformador"].transform(fila[prep["cols_numericas"] + prep["cols_categoricas"]]),
+        columns=X_train.columns,
+    )
+    return rf.predict(fila_t)[0], xgb.predict(fila_t)[0]
 
 
 ejemplos = [
-    ("Empleos en ventas", "Acapulco", "Tiempo completo"),
-    ("Empleos en educación", "Chilpancingo", "Medio tiempo"),
-    ("Empleos en contabilidad y finanzas", "Acapulco", "Tiempo completo"),
+    ("Asesor de ventas", "Empresa nueva", "Empleos en ventas", "Guerrero", "Tiempo completo"),
+    ("Asesor de ventas", "Empresa nueva", "Empleos en ventas", "Nuevo León", "Tiempo completo"),
+    ("Gerente de tienda", "Tiendas NETO", "Empleos en ventas", "Guerrero", "Tiempo completo"),
+    ("Ingeniero civil con experiencia", "Empresa nueva", "No especificado", "Guerrero", "Tiempo completo"),
+    ("Ingeniero civil con experiencia", "Empresa nueva", "No especificado", "Ciudad de México", "Tiempo completo"),
+    ("Auxiliar de almacen temporal", "Empresa nueva", "No especificado", "Guerrero", "Tiempo completo"),
+    ("Profesor/a de matematicas", "SuperProf", "Empleos en educación", "Guerrero", "Medio tiempo"),
 ]
 filas_ej = []
-for ind, ciu, tipo in ejemplos:
-    p_rf, p_xgb = predecir_vacante(ind, ciu, tipo)
-    filas_ej.append(f"| {ind} | {ciu} | {tipo} | ${p_rf:,.0f} | ${p_xgb:,.0f} |")
+for tit, emp, ind, ciu, tipo in ejemplos:
+    p_rf, p_xgb = predecir_vacante(tit, emp, ind, ciu, tipo)
+    filas_ej.append(f"| {tit} | {emp} | {ind} | {ciu} | {tipo} | ${p_rf:,.0f} | ${p_xgb:,.0f} |")
 
-texto = f"""# Evidencia: generacion de predicciones (Scrum 35)
+texto = f"""# Evidencia: generacion de predicciones (Scrum 37)
 
 ## Predicciones sobre el conjunto de prueba
 Se predijo el salario de las {len(pred)} vacantes de prueba (que los modelos no vieron al entrenar).
@@ -74,12 +93,15 @@ Detalle por vacante en `reports/predicciones_test.csv`; grafica en `reports/figu
 - Error absoluto medio XGBoost: ${pred['error_abs_xgb'].mean():,.0f} MXN
 
 ## Ejemplos de prediccion para vacantes nuevas (salario anual estimado, MXN)
-| Industria | Ciudad | Tipo de empleo | Random Forest | XGBoost |
-|---|---|---|---|---|
+| Titulo | Empresa | Industria | Ciudad | Tipo de empleo | Random Forest | XGBoost |
+|---|---|---|---|---|---|---|
 {chr(10).join(filas_ej)}
 
-Nota: el modelo solo conoce industria, ciudad y tipo de empleo (lo unico que entrega Adzuna),
-asi que dos vacantes con esas tres caracteristicas iguales reciben la misma prediccion.
+Nota: el modelo usa {len(prep["cols_categoricas"]) + len(prep["cols_numericas"])} variables: las 3 de Adzuna
+(industria, estado, tipo de empleo), las derivadas del titulo, la empresa y las fechas, y el ingreso de
+referencia de la ENOE para el grupo de ocupacion del puesto
+(ver `log_preparacion.md`). Por eso dos vacantes de la misma industria y estado ya pueden recibir
+predicciones distintas segun el puesto.
 Son estimaciones iniciales, no los valores definitivos.
 """
 (REPORTS_DIR / "log_predicciones.md").write_text(texto, encoding="utf-8")
